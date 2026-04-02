@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUAH CHO | Researcher</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #7c3aed;
+      --secondary: #06b6d4;
+      --accent1: #f59e0b;
+      --accent2: #ec4899;
+      --accent3: #10b981;
+      --bg: #fafafa;
+      --card: #ffffff;
+      --text: #1e1b4b;
+      --muted: #6b7280;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', 'Noto Sans KR', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(124,58,237,0.08);
+    }
+    .nav-logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      background: linear-gradient(135deg, var(--primary), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 6rem 2rem 4rem;
+    }
+
+    /* animated gradient background */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #ede9fe 0%, #fce7f3 30%, #e0f2fe 60%, #d1fae5 100%);
+      z-index: 0;
+    }
+    .hero-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.5;
+      animation: float 8s ease-in-out infinite;
+    }
+    .blob1 { width: 480px; height: 480px; background: radial-gradient(circle, #a78bfa, #7c3aed); top: -120px; right: -80px; animation-delay: 0s; }
+    .blob2 { width: 360px; height: 360px; background: radial-gradient(circle, #f9a8d4, #ec4899); bottom: -80px; left: -60px; animation-delay: 2s; }
+    .blob3 { width: 300px; height: 300px; background: radial-gradient(circle, #6ee7b7, #06b6d4); bottom: 60px; right: 10%; animation-delay: 4s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-30px) scale(1.05); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 780px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(255,255,255,0.75);
+      border: 1px solid rgba(124,58,237,0.2);
+      border-radius: 999px;
+      padding: .4rem 1.1rem;
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(8px);
+      animation: fadeUp .8s ease both;
+    }
+    .hero-badge .dot {
+      width: 8px; height: 8px;
+      background: var(--accent3);
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(16,185,129,0.3);
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse { 0%,100%{box-shadow:0 0 0 3px rgba(16,185,129,0.3);} 50%{box-shadow:0 0 0 6px rgba(16,185,129,0.1);} }
+
+    .hero-name {
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      animation: fadeUp .8s .15s ease both;
+    }
+    .hero-name .ko { font-size: clamp(1.6rem, 4vw, 2.4rem); display: block; font-weight: 400; color: var(--muted); margin-bottom: .3rem; }
+    .hero-name .en {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent2) 50%, var(--accent1) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-role {
+      margin-top: 1.2rem;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--muted);
+      animation: fadeUp .8s .3s ease both;
+    }
+    .hero-role strong { color: var(--primary); }
+
+    .hero-buttons {
+      margin-top: 2.2rem;
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp .8s .45s ease both;
+    }
+
+    .btn-primary {
+      padding: .85rem 2rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: .95rem;
+      background: linear-gradient(135deg, var(--primary), var(--accent2));
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(124,58,237,0.35);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(124,58,237,0.5); }
+
+    .btn-outline {
+      padding: .85rem 2rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: .95rem;
+      background: rgba(255,255,255,0.85);
+      color: var(--primary);
+      border: 2px solid rgba(124,58,237,0.3);
+      cursor: pointer;
+      text-decoration: none;
+      backdrop-filter: blur(8px);
+      transition: transform .2s, border-color .2s;
+    }
+    .btn-outline:hover { transform: translateY(-2px); border-color: var(--primary); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTION WRAPPER ── */
+    section { padding: 6rem 2rem; }
+    .container { max-width: 1000px; margin: 0 auto; }
+
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+    .section-tag {
+      display: inline-block;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .3rem .9rem;
+      border-radius: 999px;
+      margin-bottom: .9rem;
+    }
+    .tag-purple { background: #ede9fe; color: var(--primary); }
+    .tag-cyan   { background: #e0f2fe; color: #0284c7; }
+    .tag-pink   { background: #fce7f3; color: #be185d; }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .section-title span {
+      background: linear-gradient(135deg, var(--primary), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .section-subtitle { margin-top: .8rem; color: var(--muted); font-size: 1.05rem; }
+
+    /* ── ABOUT ── */
+    #about { background: #fff; }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    @media (max-width: 700px) {
+      .about-grid { grid-template-columns: 1fr; }
+    }
+
+    .about-card {
+      background: linear-gradient(135deg, #ede9fe 0%, #fce7f3 100%);
+      border-radius: 24px;
+      padding: 2.5rem;
+      text-align: center;
+    }
+    .avatar-ring {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent2), var(--accent1));
+      padding: 4px;
+      margin: 0 auto 1.2rem;
+      box-shadow: 0 8px 30px rgba(124,58,237,0.35);
+    }
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7c3aed, #ec4899);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.2rem;
+    }
+    .about-name-card { font-size: 1.4rem; font-weight: 800; }
+    .about-affil {
+      margin-top: .5rem;
+      font-size: .88rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .about-info { display: flex; flex-direction: column; gap: 1.2rem; }
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      background: #f8f7ff;
+      border-radius: 16px;
+      padding: 1.1rem 1.3rem;
+      border-left: 4px solid var(--primary);
+    }
+    .info-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      margin-top: .1rem;
+    }
+    .info-label { font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 600; }
+    .info-value { font-weight: 600; margin-top: .2rem; font-size: .95rem; }
+
+    /* ── RESEARCH ── */
+    #research { background: #fafafa; }
+
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .research-card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 2rem;
+      border: 1px solid rgba(0,0,0,0.06);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      transition: transform .25s, box-shadow .25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .research-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+    }
+    .rc1::before { background: linear-gradient(90deg, var(--primary), var(--accent2)); }
+    .rc2::before { background: linear-gradient(90deg, var(--secondary), var(--accent3)); }
+    .rc3::before { background: linear-gradient(90deg, var(--accent1), #f97316); }
+
+    .research-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.12); }
+
+    .rc-icon {
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      margin-bottom: 1.2rem;
+    }
+    .icon1 { background: linear-gradient(135deg, #ede9fe, #fce7f3); }
+    .icon2 { background: linear-gradient(135deg, #e0f2fe, #d1fae5); }
+    .icon3 { background: linear-gradient(135deg, #fef3c7, #fed7aa); }
+
+    .rc-title { font-size: 1.05rem; font-weight: 700; margin-bottom: .6rem; }
+    .rc-desc { font-size: .88rem; color: var(--muted); line-height: 1.7; }
+
+    .rc-tags { margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+    .rc-tag {
+      font-size: .75rem;
+      font-weight: 600;
+      padding: .25rem .7rem;
+      border-radius: 999px;
+      background: #f0ecff;
+      color: var(--primary);
+    }
+    .rc2 .rc-tag { background: #e0f9ff; color: #0284c7; }
+    .rc3 .rc-tag { background: #fff7e0; color: #92400e; }
+
+    /* ── STATS ── */
+    #stats {
+      background: linear-gradient(135deg, var(--primary) 0%, #4f46e5 50%, var(--accent2) 100%);
+      padding: 5rem 2rem;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 2rem;
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .stat-item { color: #fff; }
+    .stat-num {
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff, rgba(255,255,255,.7));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-label { font-size: .9rem; color: rgba(255,255,255,.7); margin-top: .3rem; font-weight: 500; }
+
+    /* ── CONTACT ── */
+    #contact { background: #fff; }
+
+    .contact-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #ede9fe, #fce7f3, #e0f2fe);
+      border-radius: 28px;
+      padding: 3rem 2.5rem;
+      text-align: center;
+      box-shadow: 0 12px 48px rgba(124,58,237,0.15);
+    }
+    .contact-icon {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+    }
+    .contact-title { font-size: 1.6rem; font-weight: 800; margin-bottom: .7rem; }
+    .contact-sub { color: var(--muted); margin-bottom: 2rem; font-size: .95rem; }
+
+    .contact-email {
+      display: inline-flex;
+      align-items: center;
+      gap: .7rem;
+      background: #fff;
+      border-radius: 14px;
+      padding: 1rem 1.8rem;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary);
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(124,58,237,0.15);
+      transition: transform .2s, box-shadow .2s;
+      margin-bottom: 2rem;
+    }
+    .contact-email:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(124,58,237,0.3); }
+
+    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .c-link {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .65rem 1.3rem;
+      border-radius: 999px;
+      font-size: .88rem;
+      font-weight: 600;
+      text-decoration: none;
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      transition: transform .2s;
+    }
+    .c-link:hover { transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--text);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 2rem;
+      font-size: .85rem;
+    }
+    footer span { color: rgba(255,255,255,.85); font-weight: 600; }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-logo">SUAH CHO</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-blob blob1"></div>
+      <div class="hero-blob blob2"></div>
+      <div class="hero-blob blob3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Student Researcher · KIST
+      </div>
+      <h1 class="hero-name">
+        <span class="ko">조수아</span>
+        <span class="en">SUAH CHO</span>
+      </h1>
+      <p class="hero-role">
+        <strong>UST</strong> &nbsp;·&nbsp; 한국과학기술연구원 (KIST)<br/>
+        전자융합소재연구센터 학생연구원
+      </p>
+      <div class="hero-buttons">
+        <a href="#research" class="btn-primary">연구 보기</a>
+        <a href="#contact" class="btn-outline">연락하기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag tag-purple">About</div>
+        <h2 class="section-title">안녕하세요, <span>조수아</span>입니다</h2>
+        <p class="section-subtitle">차세대 에너지 저장 소자를 연구하는 학생 연구원입니다.</p>
+      </div>
+      <div class="about-grid reveal">
+        <div class="about-card">
+          <div class="avatar-ring">
+            <div class="avatar-inner">🔬</div>
+          </div>
+          <div class="about-name-card">조수아 (SUAH CHO)</div>
+          <div class="about-affil">
+            UST · 한국과학기술연구원<br/>
+            전자융합소재연구센터
+          </div>
+        </div>
+        <div class="about-info">
+          <div class="info-item">
+            <span class="info-icon">🏛️</span>
+            <div>
+              <div class="info-label">소속</div>
+              <div class="info-value">한국과학기술연구원 (KIST)<br/>전자융합소재연구센터</div>
+            </div>
+          </div>
+          <div class="info-item" style="border-color: var(--accent2);">
+            <span class="info-icon">🎓</span>
+            <div>
+              <div class="info-label">학교</div>
+              <div class="info-value">과학기술연합대학원대학교 (UST)</div>
+            </div>
+          </div>
+          <div class="info-item" style="border-color: var(--accent3);">
+            <span class="info-icon">⚡</span>
+            <div>
+              <div class="info-label">연구 분야</div>
+              <div class="info-value">박막전지 · 투명박막전고체전지</div>
+            </div>
+          </div>
+          <div class="info-item" style="border-color: var(--accent1);">
+            <span class="info-icon">📧</span>
+            <div>
+              <div class="info-label">이메일</div>
+              <div class="info-value">h260013@kist.re.kr</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section id="research">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag tag-cyan">Research</div>
+        <h2 class="section-title">연구 <span>관심 분야</span></h2>
+        <p class="section-subtitle">차세대 박막 전지 기술과 투명 전자소자를 연구합니다.</p>
+      </div>
+      <div class="research-grid">
+        <div class="research-card rc1 reveal">
+          <div class="rc-icon icon1">🔋</div>
+          <div class="rc-title">박막전지 (Thin Film Battery)</div>
+          <div class="rc-desc">
+            초박형 구조의 고에너지 밀도 박막전지를 연구합니다.
+            웨어러블 전자기기 및 IoT 소자에 적용 가능한 마이크로스케일 에너지 저장 기술을 탐구합니다.
+          </div>
+          <div class="rc-tags">
+            <span class="rc-tag">Thin Film</span>
+            <span class="rc-tag">Energy Storage</span>
+            <span class="rc-tag">Micro-Battery</span>
+          </div>
+        </div>
+        <div class="research-card rc2 reveal">
+          <div class="rc-icon icon2">💎</div>
+          <div class="rc-title">투명박막전고체전지</div>
+          <div class="rc-desc">
+            투명한 전고체 박막전지 개발을 연구합니다.
+            광학적 투과도를 유지하면서도 우수한 전기화학적 성능을 갖는 차세대 전지 소재 및 공정을 연구합니다.
+          </div>
+          <div class="rc-tags">
+            <span class="rc-tag">Transparent</span>
+            <span class="rc-tag">All-Solid-State</span>
+            <span class="rc-tag">Electrochemistry</span>
+          </div>
+        </div>
+        <div class="research-card rc3 reveal">
+          <div class="rc-icon icon3">⚗️</div>
+          <div class="rc-title">전자융합소재 연구</div>
+          <div class="rc-desc">
+            전자 소자용 기능성 융합 소재를 연구합니다.
+            새로운 전극·전해질 소재 합성 및 박막 증착 공정을 통해 차세대 에너지 소자 성능 향상을 목표로 합니다.
+          </div>
+          <div class="rc-tags">
+            <span class="rc-tag">Materials</span>
+            <span class="rc-tag">Thin Film Deposition</span>
+            <span class="rc-tag">Electrode</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section id="stats">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-num">UST</div>
+        <div class="stat-label">소속 대학원</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-num">KIST</div>
+        <div class="stat-label">연구 기관</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-num">2</div>
+        <div class="stat-label">핵심 연구 주제</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">탐구하는 가능성</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag tag-pink">Contact</div>
+        <h2 class="section-title">함께 <span>연구해요</span></h2>
+      </div>
+      <div class="contact-wrapper reveal">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-title">연락하기</div>
+        <div class="contact-sub">연구 협업이나 문의 사항이 있으시면 편하게 연락해 주세요.</div>
+        <a href="mailto:h260013@kist.re.kr" class="contact-email">
+          📬 h260013@kist.re.kr
+        </a>
+        <div class="contact-links">
+          <a href="https://github.com/judy020830-lgtm" class="c-link" target="_blank">
+            🐱 GitHub
+          </a>
+          <a href="https://www.kist.re.kr" class="c-link" target="_blank">
+            🏛️ KIST
+          </a>
+          <a href="https://www.ust.ac.kr" class="c-link" target="_blank">
+            🎓 UST
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 <span>SUAH CHO (조수아)</span> · KIST 전자융합소재연구센터</p>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
